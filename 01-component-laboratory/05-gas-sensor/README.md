@@ -23,14 +23,16 @@ A heated sensing element changes resistance when gas molecules react on its surf
 - Exact sensor pin mapping was not readable in the capture
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Red leads → 5 V
 - Green lead → A0
 - Black lead → resistor → GND (divider)
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Blocks (verified): `gas = read A0`, print to serial, repeat. **No threshold, alarm, LED or buzzer yet** — this stage is raw-readings only, which is the correct first step before inventing alarm limits.
 

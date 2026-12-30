@@ -22,13 +22,15 @@ More light → lower resistance. In a voltage divider with a fixed resistor, the
 - LED anode → pin 5 via resistor
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Yellow LED → pin 5 via resistor to GND
 - LDR between 5 V and A0, resistor from A0 to GND
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text C++ (verified): read A0, print; if value ≤ 512 LED HIGH else LOW; `delay(200)`.
 

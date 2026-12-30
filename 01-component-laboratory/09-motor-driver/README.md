@@ -23,13 +23,15 @@ Inside the L293D, an H-bridge of switches routes supply current through the moto
 - Exact L293D pin numbers were not readable in the capture — verify against the chip datasheet when rebuilding
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Uno + breadboard + L293D + DC motor
 - D6/D7 → driver inputs; 5 V/GND rails; motor → driver outputs
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Blocks (verified), repeating: D7 LOW + D6 HIGH, wait 2 s; D7 HIGH + D6 LOW, wait 2 s. Direction reverses every two seconds.
 

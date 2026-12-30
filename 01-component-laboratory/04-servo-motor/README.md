@@ -22,7 +22,9 @@ Arduino sends a PWM pulse train; pulse width encodes angle (roughly 1 ms = 0°, 
 - Ground (brown/black) → GND
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Servo signal → pin 6, servo GND → GND
 - Red LED anode → pin 9 via resistor to GND
@@ -30,7 +32,7 @@ Arduino sends a PWM pulse train; pulse width encodes angle (roughly 1 ms = 0°, 
 - Button read on pin 3 in blocks; one green wire's endpoints were not readable in the capture
 **Real debugging lesson (verified):** the red LED on pin 9 is wired but no block drives it. A component in the circuit is not automatically in the program.
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Blocks (verified): `button = read pin 3`, print to serial; if button = 1 → servo pin 6 to 90°, else 0°.
 

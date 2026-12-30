@@ -23,13 +23,15 @@ Trig fires a 40 kHz burst; Echo stays HIGH for the round-trip time. Distance = t
 - GND → GND
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - HC-SR04 VCC 5 V, Trig D9, Echo D8, GND
 - Red LED → pin 11 via resistor to GND
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text C++ (verified): trig pulse 2 µs LOW / 10 µs HIGH, `duration = pulseIn(echo)`, `distance = duration/58.0`, print. Distance < 15 cm: LED on. 15–30 cm: blink 50×500 ms. Else off. `delay(100)`.
 

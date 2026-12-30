@@ -23,13 +23,15 @@ The wiper slides along a resistive track, picking a voltage between GND and 5 V.
 - LED anode → pin 11 (PWM) via resistor
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Potentiometer 5 V / wiper A0 / GND
 - Yellow LED → pin 11 via resistor to GND
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Blocks (verified), forever: `potValue = read A0`; `brightness = map(potValue, 0–1023 → 30–255)`; print; set pin 11 brightness (PWM). Note the floor of 30: LED never fully off — a deliberate design choice to notice.
 

@@ -21,14 +21,16 @@ Current through coils in a magnetic field creates torque. Reverse the current di
 - No +/− marking matters for learning: swap leads, direction swaps
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Motor black lead → pin 9 (as wired)
 - Motor red lead → pin 8
 - No driver, no breadboard in this build
 **Real debugging lesson (verified):** the wire is on pin 9 but the code drives pin 10. This is the single most common beginner bug — code and circuit disagreeing. It is kept here deliberately as a lesson, not hidden.
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text-mode C++ (verified): `IN1=10, IN2=8`. Every 1000 ms the code alternates IN1/IN2 HIGH/LOW, intending direction reversal each second.
 

@@ -22,13 +22,15 @@ A pyroelectric element behind a Fresnel lens sees zones of infrared. A warm body
 - GND → GND
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - PIR signal → pin 7, 5 V, GND
 - Red LED → pin 9, green LED → pin 8, each via resistor to GND
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text C++ (verified): `motion = digitalRead(7)`; motion → green on, red off; no motion → red on, green off.
 

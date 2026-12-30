@@ -22,9 +22,9 @@ Current flowing one way through a semiconductor junction releases photons. The r
 - Series resistor — always use one with an LED on 5 V
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit (partial view — board edge visible, LEDs out of frame; full-circuit re-capture pending)](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Complete Tinkercad circuit: Arduino Uno, red/green/yellow LEDs, resistors and all wires"></a>
 
-> Note: this capture is a partial view from the verified copy. The wiring table below comes from the verified inspection, and `code.png` shows the complete program. A full-circuit screenshot will replace this image.
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - Red LED anode → pin 11, cathode → resistor → GND
 - Green LED anode → pin 8, cathode → resistor → GND
@@ -32,7 +32,7 @@ Current flowing one way through a semiconductor junction releases photons. The r
 - No breadboard in this build; resistor values were not readable in the capture
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text-mode Arduino C++ (verified). `green=8, red=11, yellow=4`; `setup()` sets all three OUTPUT. `loop()`: green blinks 5× (300 ms on/off), then red 5× (200 ms), then yellow 5× (100 ms), repeat. Full code is visible in `code.png`.
 

@@ -5,8 +5,10 @@
 
 ▶ [Open Aayushi's simulation](https://www.tinkercad.com/things/j2nBKdFDOFA-multi-sensor-smart-home-monitoring-system?sharecode=1d7zg58IcJM6XY9qPIFBYHqIAecliBQyu4PtRoV5OdU)
 
-![Genuine capture of the integrated circuit](circuit.png)
-![Genuine capture of the block program](code.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine capture of the integrated circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine capture of the block program"></a>
 
 ## Problem & objectives
 Combine five subsystems learned individually into one monitoring system: automatic lighting, motion detection, gas sensing, a servo door simulation, and an LCD status display.

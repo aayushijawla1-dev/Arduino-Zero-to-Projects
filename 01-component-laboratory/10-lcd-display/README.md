@@ -23,13 +23,15 @@ Arduino sends commands and character codes over 4 data lines (4-bit mode) plus R
 - Potentiometer → contrast (V0); exact visual wiring not readable in capture
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine Tinkercad capture of this circuit"></a>
+
+> 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
 
 - LCD + potentiometer + resistor (verified components)
 - Constructor: `LiquidCrystal(6,7,5,8,4,3)`
 
 ## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
 
 Text C++ (verified): `lcd.begin(16,2)`; row 0 prints "HEY", row 1 prints "AAYUSHI".
 

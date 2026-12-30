@@ -71,45 +71,47 @@ Eleven experiments. Eleven genuine screenshots. Click a circuit to open its modu
 
 <table>
 <tr>
-<td align="center" width="33%">
-<a href="01-component-laboratory/01-led-blinking/README.md"><img src="01-component-laboratory/01-led-blinking/circuit.png" width="220" alt="LED blinking circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/01-led-blinking/README.md"><img src="01-component-laboratory/01-led-blinking/circuit.png" width="400" alt="LED blinking circuit in Tinkercad"></a><br>
 <b>01 · LED Blinking</b><br>
 Three colours, three speeds — your first output pin.<br>
 <code>Text C++</code> · Beginner<br>
 <a href="01-component-laboratory/01-led-blinking/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/c0jDq9I8WaG-blink-led?sharecode=tb1hXSAR2NPY1x-9afyBjIgBBvFbA9yMljZ7p3A0c_8">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/02-dc-motor/README.md"><img src="01-component-laboratory/02-dc-motor/circuit.png" width="220" alt="DC motor circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/02-dc-motor/README.md"><img src="01-component-laboratory/02-dc-motor/circuit.png" width="400" alt="DC motor circuit in Tinkercad"></a><br>
 <b>02 · DC Motor</b><br>
 Spin and reverse — plus a real pin-mismatch bug to hunt.<br>
 <code>Text C++</code> · Beginner<br>
 <a href="01-component-laboratory/02-dc-motor/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/9MhzYprteAd-dc-motor?sharecode=v2_8fbj4tpFE5uawecLwHA-XuEwqtA1vglFN89tf8ko">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/03-push-button/README.md"><img src="01-component-laboratory/03-push-button/circuit.png" width="220" alt="Push button module — empty Tinkercad canvas, rebuild guide"></a><br>
+</tr>
+<tr>
+<td align="center" width="50%">
+<a href="01-component-laboratory/03-push-button/README.md"><img src="01-component-laboratory/03-push-button/circuit.png" width="400" alt="Push button module — empty Tinkercad canvas, rebuild guide"></a><br>
 <b>03 · Push Button + LED</b><br>
 ⚠️ Empty canvas — an honest rebuild-from-scratch module.<br>
 <code>Empty · Rebuild</code> · Beginner<br>
 <a href="01-component-laboratory/03-push-button/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/bBATPJyMIsE-push-button-control-led?sharecode=61MYYp4BIUYOGDJh__NFi9CX8CcNfzlKf8wFU_NHrdM">▶ Simulate</a>
 </td>
-</tr>
-<tr>
-<td align="center" width="33%">
-<a href="01-component-laboratory/04-servo-motor/README.md"><img src="01-component-laboratory/04-servo-motor/circuit.png" width="220" alt="Servo motor with push button circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/04-servo-motor/README.md"><img src="01-component-laboratory/04-servo-motor/circuit.png" width="400" alt="Servo motor with push button circuit in Tinkercad"></a><br>
 <b>04 · Servo + Push Button</b><br>
 Press → 90°. Release → 0°. Precise angle control.<br>
 <code>Blocks</code> · Beginner+<br>
 <a href="01-component-laboratory/04-servo-motor/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/7g9gTDh792z-push-button-control-servo-motor?sharecode=Bvehz_KyLVzI-nZ3MJEePe3XZKw1NDKdzmXeo9qhoE8">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/05-gas-sensor/README.md"><img src="01-component-laboratory/05-gas-sensor/circuit.png" width="220" alt="MQ-2 gas and smoke sensor circuit in Tinkercad"></a><br>
+</tr>
+<tr>
+<td align="center" width="50%">
+<a href="01-component-laboratory/05-gas-sensor/README.md"><img src="01-component-laboratory/05-gas-sensor/circuit.png" width="400" alt="MQ-2 gas and smoke sensor circuit in Tinkercad"></a><br>
 <b>05 · Gas &amp; Smoke (MQ-2)</b><br>
 Raw analog readings first — alarms come later, honestly.<br>
 <code>Blocks</code> · Beginner+<br>
 <a href="01-component-laboratory/05-gas-sensor/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/4MhITNXosI7-gas-and-smoke-sensor?sharecode=slhLJ9gJc2kdhL_atpr6ge8t6HUEnfaMToHOZAWwFcU">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/06-ultrasonic-sensor/README.md"><img src="01-component-laboratory/06-ultrasonic-sensor/circuit.png" width="220" alt="Ultrasonic HC-SR04 distance measurement circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/06-ultrasonic-sensor/README.md"><img src="01-component-laboratory/06-ultrasonic-sensor/circuit.png" width="400" alt="Ultrasonic HC-SR04 distance measurement circuit in Tinkercad"></a><br>
 <b>06 · Ultrasonic (HC-SR04)</b><br>
 Measure distance with sound; LED reacts by range.<br>
 <code>Text C++</code> · Intermediate<br>
@@ -117,44 +119,46 @@ Measure distance with sound; LED reacts by range.<br>
 </td>
 </tr>
 <tr>
-<td align="center" width="33%">
-<a href="01-component-laboratory/07-ldr-street-light/README.md"><img src="01-component-laboratory/07-ldr-street-light/circuit.png" width="220" alt="Automatic street light LDR circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/07-ldr-street-light/README.md"><img src="01-component-laboratory/07-ldr-street-light/circuit.png" width="400" alt="Automatic street light LDR circuit in Tinkercad"></a><br>
 <b>07 · Automatic Street Light</b><br>
 LDR senses darkness; LED switches itself on.<br>
 <code>Text C++</code> · Beginner+<br>
 <a href="01-component-laboratory/07-ldr-street-light/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/2KJtifQDAIB-automatic-street-light?sharecode=BLCZkitQMhHuc7x08DI2SQelHLupHMMxCN5PbFjVWTY">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/08-pir-sensor/README.md"><img src="01-component-laboratory/08-pir-sensor/circuit.png" width="220" alt="PIR motion detector circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/08-pir-sensor/README.md"><img src="01-component-laboratory/08-pir-sensor/circuit.png" width="400" alt="PIR motion detector circuit in Tinkercad"></a><br>
 <b>08 · PIR Motion Detector</b><br>
 Motion → green. Stillness → red. Digital sensing.<br>
 <code>Text C++</code> · Beginner+<br>
 <a href="01-component-laboratory/08-pir-sensor/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/bOS6c39B35c-pir-motion-detector?sharecode=eeh51vyMSG_2zV9-SIxnD4GHA1vQ4RrtbO9af8c_RFM">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/09-motor-driver/README.md"><img src="01-component-laboratory/09-motor-driver/circuit.png" width="220" alt="DC motor with L293D motor driver circuit in Tinkercad"></a><br>
+</tr>
+<tr>
+<td align="center" width="50%">
+<a href="01-component-laboratory/09-motor-driver/README.md"><img src="01-component-laboratory/09-motor-driver/circuit.png" width="400" alt="DC motor with L293D motor driver circuit in Tinkercad"></a><br>
 <b>09 · Motor Driver (L293D)</b><br>
 Why motors need a driver — direction flips every 2 s.<br>
 <code>Blocks</code> · Intermediate<br>
 <a href="01-component-laboratory/09-motor-driver/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/9Fk9RTF3Q6W-dc-motor-with-driver?sharecode=_yC8glXyuCV6Zn2tUB0BuiD0u3QUlbwtyVOKKrVEC14">▶ Simulate</a>
 </td>
-</tr>
-<tr>
-<td align="center" width="33%">
-<a href="01-component-laboratory/10-lcd-display/README.md"><img src="01-component-laboratory/10-lcd-display/circuit.png" width="220" alt="16 by 2 LCD display circuit in Tinkercad"></a><br>
+<td align="center" width="50%">
+<a href="01-component-laboratory/10-lcd-display/README.md"><img src="01-component-laboratory/10-lcd-display/circuit.png" width="400" alt="16 by 2 LCD display circuit in Tinkercad"></a><br>
 <b>10 · 16×2 LCD Display</b><br>
 Sixteen pins, two lines of text, one contrast knob.<br>
 <code>Text C++</code> · Intermediate<br>
 <a href="01-component-laboratory/10-lcd-display/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/8t5sepS73Ql-16x2-lcd?sharecode=8Lyty398WOkmm85ypYRC5f9aCBcuI7mwoldIVzOdJiI">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
-<a href="01-component-laboratory/11-potentiometer/README.md"><img src="01-component-laboratory/11-potentiometer/circuit.png" width="220" alt="Potentiometer controlling LED brightness circuit in Tinkercad"></a><br>
+</tr>
+<tr>
+<td align="center" width="50%">
+<a href="01-component-laboratory/11-potentiometer/README.md"><img src="01-component-laboratory/11-potentiometer/circuit.png" width="400" alt="Potentiometer controlling LED brightness circuit in Tinkercad"></a><br>
 <b>11 · Potentiometer</b><br>
 Turn the knob, map 0–1023 to PWM brightness.<br>
 <code>Blocks</code> · Beginner+<br>
 <a href="01-component-laboratory/11-potentiometer/README.md">📖 Module</a> · <a href="https://www.tinkercad.com/things/coaSvLcDpya-potentiometer?sharecode=bS63e0996dqfhQavDdre1leabCL3BpYgq071ovfB5S4">▶ Simulate</a>
 </td>
-<td align="center" width="33%">
+<td align="center" width="50%">
 <b>🏁 Finished all 11?</b><br><br>
 You now own every building block of the final project.<br><br>
 <a href="#-the-final-build--multi-sensor-smart-home">🏠 See the Smart Home ↓</a>
@@ -168,7 +172,7 @@ You now own every building block of the final project.<br><br>
 
 <div align="center">
 
-<a href="04-integrated-projects/smart-home-monitoring-system/README.md"><img src="04-integrated-projects/smart-home-monitoring-system/circuit.png" width="720" alt="Multi-Sensor Smart Home Monitoring System circuit in Tinkercad"></a>
+<a href="04-integrated-projects/smart-home-monitoring-system/README.md"><img src="04-integrated-projects/smart-home-monitoring-system/circuit.png" width="100%" alt="Multi-Sensor Smart Home Monitoring System circuit in Tinkercad"></a>
 
 **[📖 Read the project](04-integrated-projects/smart-home-monitoring-system/README.md)** &nbsp;·&nbsp; **[▶ Simulate it live](https://www.tinkercad.com/things/j2nBKdFDOFA-multi-sensor-smart-home-monitoring-system?sharecode=1d7zg58IcJM6XY9qPIFBYHqIAecliBQyu4PtRoV5OdU)** &nbsp;·&nbsp; <code>Blocks</code>
 
