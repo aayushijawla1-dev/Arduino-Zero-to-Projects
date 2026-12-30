@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1e3a"/><stop offset="1" stop-color="#1256a0"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#g)"/>
+<g stroke="#39c2d7" stroke-width="3" fill="none" opacity="0.85"><path d="M60 240 H300 L360 180 H560"/><path d="M1140 60 H900 L840 120 H640"/><circle cx="60" cy="240" r="7" fill="#39c2d7"/><circle cx="1140" cy="60" r="7" fill="#39c2d7"/><circle cx="560" cy="180" r="6" fill="#7ee0f2"/><circle cx="640" cy="120" r="6" fill="#7ee0f2"/></g>
+<text x="600" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="700" fill="#ffffff">ARDUINO: ZERO TO PROJECTS</text>
+<text x="600" y="178" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="25" fill="#bfe9f5">From Your First LED to Building Intelligent Electronic Systems</text>
+</svg>
