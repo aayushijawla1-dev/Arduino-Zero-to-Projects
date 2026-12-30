@@ -1,0 +1,119 @@
+# 04 · Servo Motor with Push Button
+
+**Difficulty:** Beginner+ · **Estimated time:** ~45 minutes *(estimate)* · **Level 1 — Component Laboratory**
+
+← [Previous](../03-push-button/README.md) · [All modules](../README.md) · [Next →](../05-gas-sensor/README.md)
+
+## Learning objectives
+- Explain what this component does and where it is used.
+- Identify its pins and wire it safely.
+- Run Aayushi's Tinkercad simulation and predict its behaviour.
+- Debug the five classic mistakes below.
+
+## A · Introduction
+A servo moves to a commanded angle and holds it — robot arms, door locks, steering. It contains a motor, gears and control electronics in one package.
+
+## B · Internal working
+Arduino sends a PWM pulse train; pulse width encodes angle (roughly 1 ms = 0°, 2 ms = 180°). The servo's internal controller drives its motor until the shaft matches.
+
+## C · Component identification
+- Signal (orange/yellow) → PWM-capable pin
+- Power (red) → 5 V
+- Ground (brown/black) → GND
+
+## D · Circuit connections (verified from Aayushi's copied project)
+![Genuine Tinkercad capture of this circuit](circuit.png)
+
+- Servo signal → pin 6, servo GND → GND
+- Red LED anode → pin 9 via resistor to GND
+- Push button via resistor to GND, red wire to 5 V
+- Button read on pin 3 in blocks; one green wire's endpoints were not readable in the capture
+**Real debugging lesson (verified):** the red LED on pin 9 is wired but no block drives it. A component in the circuit is not automatically in the program.
+## E · Programming logic (verified)
+![Genuine Tinkercad capture of the code/blocks](code.png)
+
+Blocks (verified): `button = read pin 3`, print to serial; if button = 1 → servo pin 6 to 90°, else 0°.
+
+## F · How to test
+Open the [Tinkercad simulation](https://www.tinkercad.com/things/7g9gTDh792z-push-button-control-servo-motor?sharecode=Bvehz_KyLVzI-nZ3MJEePe3XZKw1NDKdzmXeo9qhoE8) and press **Start Simulation**. Hold the button: servo swings to 90°. Release: back to 0°. Watch serial values change.
+
+## G · Troubleshooting — five classic mistakes
+1. Servo jitters — weak 5 V supply; real servos often need separate power.
+2. Servo never moves — signal wire on wrong pin vs code.
+3. Servo slams end stops — commanding beyond its range.
+4. Button reads random — no pull-down resistor.
+5. LED never lights — see note below: it is wired but never driven.
+
+## H · Knowledge check
+
+**MCQ 1. A servo is commanded by…**
+- A. Voltage level
+- B. Pulse width
+- C. Resistance
+- D. Current direction
+
+<details><summary>Answer</summary>
+
+**B** — Pulse width encodes target angle.
+</details>
+
+**MCQ 2. In this project the button is read on pin…**
+- A. 6
+- B. 9
+- C. 3
+- D. A0
+
+<details><summary>Answer</summary>
+
+**C** — Blocks read pin 3.
+</details>
+
+**MCQ 3. Servo at 90° means…**
+- A. Full speed
+- B. Middle position
+- C. Off
+- D. Reversed
+
+<details><summary>Answer</summary>
+
+**B** — 90° is mid-travel.
+</details>
+
+**Think 1. Why print the button value to serial?**
+
+<details><summary>Answer</summary>
+
+You verify the input before blaming the output — debug in halves.
+</details>
+
+**Think 2. What would `else` removal cause?**
+
+<details><summary>Answer</summary>
+
+Servo would stay at 90° after first press instead of returning.
+</details>
+
+**Debugging challenge. LED is wired to pin 9 but never lights. Is the LED broken?**
+
+<details><summary>Answer</summary>
+
+Not necessarily — no block ever writes pin 9. Wired ≠ programmed; add a set-pin block.
+</details>
+
+## I · Mini challenge
+Make the LED light exactly when the servo is at 90° — fixing the undriven LED.
+
+## J · Learning links
+- ▶ [Aayushi's Tinkercad simulation](https://www.tinkercad.com/things/7g9gTDh792z-push-button-control-servo-motor?sharecode=Bvehz_KyLVzI-nZ3MJEePe3XZKw1NDKdzmXeo9qhoE8)
+- [Arduino Language Reference](https://www.arduino.cc/reference/en/)
+- [digitalWrite() — official Arduino documentation](https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite)
+- YouTube: see the [curated library](../../07-learning-resources/youtube-resources.md) *(curation in progress — no unverified links)*
+- Copyable AI prompt: `Explain Servo Motor with Push Button to me as if I have never studied electronics. Start with appearance, internal working, pins, Arduino connections and real-world uses. Use analogies and end with 3 questions for me.`
+
+## Completion checklist
+- [ ] I can explain this component without looking.
+- [ ] I ran the simulation and predicted behaviour before pressing start.
+- [ ] I answered the knowledge check.
+- [ ] I attempted the mini challenge.
+
+← [Previous](../03-push-button/README.md) · [Next →](../05-gas-sensor/README.md)
