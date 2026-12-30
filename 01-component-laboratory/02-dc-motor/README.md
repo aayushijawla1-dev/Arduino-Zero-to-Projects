@@ -29,10 +29,35 @@ Current through coils in a magnetic field creates torque. Reverse the current di
 - Motor red lead → pin 8
 - No driver, no breadboard in this build
 **Real debugging lesson (verified):** the wire is on pin 9 but the code drives pin 10. This is the single most common beginner bug — code and circuit disagreeing. It is kept here deliberately as a lesson, not hidden.
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text-mode C++ (verified): `IN1=10, IN2=8`. Every 1000 ms the code alternates IN1/IN2 HIGH/LOW, intending direction reversal each second.
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project.
+
+```cpp
+int IN1 = 10;
+int IN2 = 8;
+
+void setup() {
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+}
+
+
+void loop() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+
+
+  delay(1000);
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  delay(1000);
+}
+```
+
+> ⚠️ **Real bug, kept on purpose:** the code drives pin **10** (`IN1`), but in the verified circuit the motor's black lead lands on pin **9**. Code and wiring disagree, so one direction may never be driven. Fix either the wire (→ pin 10) or the code (`IN1 = 9`) — and notice how you found it: by comparing code against circuit, pin by pin.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/9MhzYprteAd-dc-motor?sharecode=v2_8fbj4tpFE5uawecLwHA-XuEwqtA1vglFN89tf8ko) and press **Start Simulation**. Start simulation and watch direction change each second — then read the debugging note below before judging the result.

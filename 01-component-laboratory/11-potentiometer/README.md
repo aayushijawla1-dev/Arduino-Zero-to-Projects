@@ -30,10 +30,31 @@ The wiper slides along a resistive track, picking a voltage between GND and 5 V.
 - Potentiometer 5 V / wiper A0 / GND
 - Yellow LED → pin 11 via resistor to GND
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Blocks (verified), forever: `potValue = read A0`; `brightness = map(potValue, 0–1023 → 30–255)`; print; set pin 11 brightness (PWM). Note the floor of 30: LED never fully off — a deliberate design choice to notice.
+Blocks project. The clean blocks view:
+
+<a href="blocks.png"><img src="blocks.png" width="520" alt="Clean Tinkercad code blocks: read potentiometer on A0, map to brightness, set pin 11"></a>
+
+*Clean blocks-only view — click to zoom.*
+
+**Equivalent Arduino C++** (faithful to the blocks):
+
+```cpp
+void setup() {
+  Serial.begin(9600);
+  pinMode(11, OUTPUT);
+}
+
+void loop() {
+  int potValue = analogRead(A0);
+  int brightness = map(potValue, 0, 1023, 30, 255);
+  Serial.println(brightness);
+  analogWrite(11, brightness);   // PWM brightness on pin 11
+}
+```
+
+**Notice the floor of 30:** brightness maps to 30–255, not 0–255, so the LED never goes fully dark. Deliberate or accidental — either way, it is a design choice hiding in one number.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/coaSvLcDpya-potentiometer?sharecode=bS63e0996dqfhQavDdre1leabCL3BpYgq071ovfB5S4) and press **Start Simulation**. Turn the knob in simulation: LED brightness follows smoothly; serial shows both values.

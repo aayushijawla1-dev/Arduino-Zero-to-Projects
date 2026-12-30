@@ -31,10 +31,49 @@ A heated sensing element changes resistance when gas molecules react on its surf
 - Green lead → A0
 - Black lead → resistor → GND (divider)
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Blocks (verified): `gas = read A0`, print to serial, repeat. **No threshold, alarm, LED or buzzer yet** — this stage is raw-readings only, which is the correct first step before inventing alarm limits.
+Blocks project. The clean blocks view:
+
+<a href="blocks.png"><img src="blocks.png" width="520" alt="Clean Tinkercad code blocks: read gas sensor on A0 and print to serial monitor"></a>
+
+*Clean blocks-only view — click to zoom.*
+
+**What the original blocks do — and only this:** read `gas` from A0, print it to serial, repeat. No threshold, no alarm, no LED. That is the correct first stage: observe raw numbers before inventing alarm limits.
+
+**Equivalent Arduino C++** (faithful to the original blocks):
+
+```cpp
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int gas = analogRead(A0);
+  Serial.println(gas);
+}
+```
+
+**Improved version — code only, not in the copied project.** Once you know your sensor's clean-air baseline, add a threshold. `400` below is an example value to tune from your own readings, not a safety limit:
+
+```cpp
+// Improved example (not in the original blocks)
+const int threshold = 400;  // tune from YOUR baseline readings
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int gas = analogRead(A0);
+  Serial.println(gas);
+
+  if (gas > threshold) {
+    Serial.println("WARNING: Gas detected");
+  }
+  delay(500);
+}
+```
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/4MhITNXosI7-gas-and-smoke-sensor?sharecode=slhLJ9gJc2kdhL_atpr6ge8t6HUEnfaMToHOZAWwFcU) and press **Start Simulation**. Start simulation, open Serial Monitor, change the gas concentration slider in Tinkercad and watch numbers move.

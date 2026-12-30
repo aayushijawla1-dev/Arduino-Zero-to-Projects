@@ -21,15 +21,41 @@ Pressing bridges two contacts. A pull-down (or pull-up) resistor gives the pin a
 - One side → 5 V (or GND), other side → input pin + resistor to GND (pull-down)
 
 ## D · Circuit connections (verified from Aayushi's copied project)
-![Genuine Tinkercad capture of this circuit](circuit.png)
+<a href="circuit.png"><img src="circuit.png" width="100%" alt="The shared Tinkercad canvas — genuinely empty, nothing built yet"></a>
 
 - ⚠️ Verified status: the shared Tinkercad canvas for this project is **empty** — 'No programmable components in this circuit.' There is no button, LED or code to document yet. This module is therefore a **rebuild-from-scratch guide**, not a completed experiment. `circuit.png` shows the empty canvas honestly.
-- Rebuild target: button → pin 2 with 10 kΩ pull-down to GND; LED + resistor → pin 13.
+- Rebuild target: button → pin 2 with 10 kΩ pull-down to GND; LED + resistor → pin 8.
 
-## E · Programming logic (verified)
-![Genuine Tinkercad capture of the code/blocks](code.png)
+## E · Code — copy it, run it, change it
 
-No code exists in the shared project (verified). Rebuild goal: `pinMode(2, INPUT)`, `pinMode(13, OUTPUT)`, in `loop()` copy `digitalRead(2)` to the LED.
+> ⚠️ **Honest status:** the shared project canvas is empty — no circuit, no blocks, no code. Everything below was **created for learning; it is not present in the shared project.** Build it yourself; that is the module.
+
+**Block recipe (build these blocks in Tinkercad):**
+
+1. `forever`
+2. &nbsp;&nbsp;`if` **read digital pin 2** `= 1` → **set pin 8 to HIGH**
+3. &nbsp;&nbsp;`else` → **set pin 8 to LOW**
+
+**Equivalent copyable code (created for learning):**
+
+```cpp
+// Starter code created for this rebuild module.
+// It is NOT present in the shared (empty) project.
+const int buttonPin = 2;
+const int ledPin = 8;
+
+void setup() {
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int buttonState = digitalRead(buttonPin);
+  digitalWrite(ledPin, buttonState);
+}
+```
+
+Wire it as described in Section D (button → pin 2 with 10 kΩ pull-down to GND; LED + resistor → pin 8), then press = on, release = off.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/bBATPJyMIsE-push-button-control-led?sharecode=61MYYp4BIUYOGDJh__NFi9CX8CcNfzlKf8wFU_NHrdM) and press **Start Simulation**. After rebuilding: LED follows your finger — press = on, release = off.

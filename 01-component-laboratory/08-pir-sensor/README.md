@@ -29,10 +29,36 @@ A pyroelectric element behind a Fresnel lens sees zones of infrared. A warm body
 - PIR signal → pin 7, 5 V, GND
 - Red LED → pin 9, green LED → pin 8, each via resistor to GND
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text C++ (verified): `motion = digitalRead(7)`; motion → green on, red off; no motion → red on, green off.
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project.
+
+```cpp
+int motionStatus;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(8, OUTPUT);
+  pinMode(9, OUTPUT);
+}
+
+void loop() {
+
+  motionStatus = digitalRead(7);
+
+  if (motionStatus) {
+    digitalWrite(8, HIGH);
+    digitalWrite(9, LOW);
+  }
+
+  else {
+    digitalWrite(8, LOW);
+    digitalWrite(9, HIGH);
+  }
+}
+```
+
+**The idea:** PIR on pin 7 reports motion as a simple HIGH/LOW. Motion → green (pin 8) on, red (pin 9) off. Stillness → the reverse. Two LEDs, one decision.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/bOS6c39B35c-pir-motion-detector?sharecode=eeh51vyMSG_2zV9-SIxnD4GHA1vQ4RrtbO9af8c_RFM) and press **Start Simulation**. Trigger motion in the simulation: green lights. Stop: red returns. Two LEDs make state unmissable.

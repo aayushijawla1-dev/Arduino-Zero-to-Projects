@@ -29,10 +29,39 @@ More light → lower resistance. In a voltage divider with a fixed resistor, the
 - Yellow LED → pin 5 via resistor to GND
 - LDR between 5 V and A0, resistor from A0 to GND
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text C++ (verified): read A0, print; if value ≤ 512 LED HIGH else LOW; `delay(200)`.
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project.
+
+```cpp
+const int LDR = A0;
+const int LED = 5;
+
+int input;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+
+  input = analogRead(LDR);
+
+  Serial.println(input);
+
+  if (input <= 512) {
+    digitalWrite(LED, HIGH);
+  }
+  else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(200);
+}
+```
+
+**The idea:** the LDR divider turns darkness into a number. At or below the midpoint (512) the "street light" switches on. Try changing 512 and watch when your light decides it is night.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/2KJtifQDAIB-automatic-street-light?sharecode=BLCZkitQMhHuc7x08DI2SQelHLupHMMxCN5PbFjVWTY) and press **Start Simulation**. Drag the light slider in Tinkercad: cover the sensor (dark) → LED on; bright → off. Note the serial value where it flips.

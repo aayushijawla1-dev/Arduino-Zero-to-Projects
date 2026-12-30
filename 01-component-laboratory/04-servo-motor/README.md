@@ -30,11 +30,47 @@ Arduino sends a PWM pulse train; pulse width encodes angle (roughly 1 ms = 0°, 
 - Red LED anode → pin 9 via resistor to GND
 - Push button via resistor to GND, red wire to 5 V
 - Button read on pin 3 in blocks; one green wire's endpoints were not readable in the capture
-**Real debugging lesson (verified):** the red LED on pin 9 is wired but no block drives it. A component in the circuit is not automatically in the program.
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+**Real debugging lesson (verified):** in the original, the red LED on pin 9 was wired but no block drove it. The pin-9 blocks were added in the copied project (documented in Section E) — a component in the circuit is not automatically in the program.
+## E · Code — copy it, run it, change it
 
-Blocks (verified): `button = read pin 3`, print to serial; if button = 1 → servo pin 6 to 90°, else 0°.
+Blocks project. The clean blocks view:
+
+<a href="blocks.png"><img src="blocks.png" width="520" alt="Clean Tinkercad code blocks: read button on pin 3, servo on pin 6 to 90 or 0 degrees, LED on pin 9"></a>
+
+*Clean blocks-only view — click to zoom.*
+
+> 🔧 **Documented fix:** in Aayushi's original blocks the red LED on pin 9 was wired but **never driven**. The two pin-9 blocks (HIGH when pressed, LOW when released) were **added by Muse in the copied project only** — the original is untouched. A component in the circuit is not automatically in the program; that was the lesson, now fixed in the copy.
+
+**Equivalent Arduino C++** (same logic as the blocks above, including the added LED):
+
+```cpp
+#include <Servo.h>
+
+Servo servo;
+const int buttonPin = 3;
+const int servoPin = 6;
+const int ledPin = 9;   // LED blocks added in the copy (see note above)
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  servo.attach(servoPin);
+}
+
+void loop() {
+  int button = digitalRead(buttonPin);
+  Serial.println(button);
+
+  if (button == 1) {
+    servo.write(90);
+    digitalWrite(ledPin, HIGH);
+  } else {
+    servo.write(0);
+    digitalWrite(ledPin, LOW);
+  }
+}
+```
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/7g9gTDh792z-push-button-control-servo-motor?sharecode=Bvehz_KyLVzI-nZ3MJEePe3XZKw1NDKdzmXeo9qhoE8) and press **Start Simulation**. Hold the button: servo swings to 90°. Release: back to 0°. Watch serial values change.

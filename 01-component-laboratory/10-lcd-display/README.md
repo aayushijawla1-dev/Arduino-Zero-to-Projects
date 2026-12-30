@@ -30,10 +30,27 @@ Arduino sends commands and character codes over 4 data lines (4-bit mode) plus R
 - LCD + potentiometer + resistor (verified components)
 - Constructor: `LiquidCrystal(6,7,5,8,4,3)`
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text C++ (verified): `lcd.begin(16,2)`; row 0 prints "HEY", row 1 prints "AAYUSHI".
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project.
+
+```cpp
+#include "LiquidCrystal.h"
+LiquidCrystal lcd(6,7,5,8,4,3);
+void setup()
+{
+  lcd.begin(16,2);
+}
+void loop()
+{
+  lcd.setCursor(0,0);
+  lcd.print("HEY");
+  lcd.setCursor(0,1);
+  lcd.print("AAYUSHI");
+}
+```
+
+**The idea:** `LiquidCrystal lcd(6,7,5,8,4,3)` declares RS=6, E=7, DB4=5, DB5=8, DB6=4, DB7=3. `setCursor(column, row)` positions the text; row 0 shows `HEY`, row 1 shows `AAYUSHI`. Change the strings — the display is yours now.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/8t5sepS73Ql-16x2-lcd?sharecode=8Lyty398WOkmm85ypYRC5f9aCBcuI7mwoldIVzOdJiI) and press **Start Simulation**. Run simulation: two lines of text appear. Turn the potentiometer and watch contrast fade in/out.

@@ -8,7 +8,6 @@
 <a href="circuit.png"><img src="circuit.png" width="100%" alt="Genuine capture of the integrated circuit"></a>
 
 > 📸 Complete circuit — full Arduino, all components and wires visible. Click to view full-size.
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine capture of the block program"></a>
 
 ## Problem & objectives
 Combine five subsystems learned individually into one monitoring system: automatic lighting, motion detection, gas sensing, a servo door simulation, and an LCD status display.
@@ -39,6 +38,58 @@ flowchart TD
   GAS[Gas A1] --> C3{<150?} --> SV[Servo D4: 0 or 90 deg]
   GAS --> SER[Serial print]
   LCD[LCD: placeholder text]
+```
+
+## The blocks — and the fixed logic
+
+<a href="blocks.png"><img src="blocks.png" width="520" alt="Clean Tinkercad code blocks for the Multi-Sensor Smart Home system"></a>
+
+*Clean blocks-only view — click to zoom.*
+
+> ⚠️ **Shared-pin bug in the original blocks:** the LDR check writes pin 2, then the PIR check immediately overwrites pin 2 — so the light logic is silently ignored and pin 2 reflects motion only. The blocks image above is the original; the code below is the **fixed-logic equivalent**: pin 2 is written **once**, from a single decision (dark **OR** motion).
+
+**Equivalent Arduino C++ — fixed logic** (everything else faithful to the blocks, including the placeholder LCD text):
+
+```cpp
+#include <LiquidCrystal.h>
+#include <Servo.h>
+
+LiquidCrystal lcd(10, 5, 6, 7, 8, 9);  // RS, E, DB4, DB5, DB6, DB7
+Servo servo;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(2, OUTPUT);   // shared light/motion indicator
+  pinMode(3, INPUT);    // PIR
+  servo.attach(4);      // door servo
+  lcd.begin(16, 2);
+}
+
+void loop() {
+  int ldr = analogRead(A0);
+  int pir = digitalRead(3);
+  int gas = analogRead(A1);
+
+  // FIXED: one decision, one write.
+  // Original blocks wrote pin 2 twice; the PIR check overwrote the LDR check.
+  if (ldr <= 255 || pir == 1) {
+    digitalWrite(2, HIGH);
+  } else {
+    digitalWrite(2, LOW);
+  }
+
+  Serial.println(gas);
+  if (gas < 150) {
+    servo.write(0);
+  } else {
+    servo.write(90);
+  }
+
+  lcd.setCursor(0, 0);
+  lcd.print("---");            // placeholder in the original blocks
+  lcd.setCursor(0, 1);
+  lcd.print("---|||||||-----");
+}
 ```
 
 ## Testing procedure

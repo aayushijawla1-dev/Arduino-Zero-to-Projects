@@ -31,10 +31,60 @@ Current flowing one way through a semiconductor junction releases photons. The r
 - Yellow LED anode → pin 4, cathode → resistor → GND
 - No breadboard in this build; resistor values were not readable in the capture
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text-mode Arduino C++ (verified). `green=8, red=11, yellow=4`; `setup()` sets all three OUTPUT. `loop()`: green blinks 5× (300 ms on/off), then red 5× (200 ms), then yellow 5× (100 ms), repeat. Full code is visible in `code.png`.
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project — copy it, run it, change it.
+
+```cpp
+const int green=8;
+const int red=11;
+const int yellow=4;
+
+void setup() {
+  pinMode(red,OUTPUT);
+  pinMode(green,OUTPUT);
+  pinMode(yellow,OUTPUT);
+}
+
+void loop() {
+//different blicnking speeds
+
+  digitalWrite(red,LOW);
+  digitalWrite(yellow,LOW);
+//green 5 times blink
+  for (int g=0;g<5;g++) {
+    digitalWrite(green,HIGH);
+    delay(300);
+    digitalWrite(green,LOW);
+    delay(300);
+  }
+
+  digitalWrite(green,LOW);
+
+  digitalWrite(yellow,LOW);
+
+  //red 5 times blink
+  for (int r=0;r<5;r++) {
+    digitalWrite(red,HIGH);
+    delay(200);
+    digitalWrite(red,LOW);
+    delay(200);
+  }
+  digitalWrite(green,LOW);
+  digitalWrite(red,LOW);
+
+  //yellow 5 times blink
+  for (int y=0;y<5;y++) {
+    digitalWrite(yellow,HIGH);
+    delay(100);
+    digitalWrite(yellow,LOW);
+    delay(100);
+  }
+
+}
+```
+
+**Read it as a story:** green blinks 5× slowly (300 ms), red 5× faster (200 ms), yellow 5× fastest (100 ms) — then `loop()` repeats the whole pattern.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/c0jDq9I8WaG-blink-led?sharecode=tb1hXSAR2NPY1x-9afyBjIgBBvFbA9yMljZ7p3A0c_8) and press **Start Simulation**. Start simulation: green flashes slowly five times, red faster, yellow fastest, then the pattern repeats forever.

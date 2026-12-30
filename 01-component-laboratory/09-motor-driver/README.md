@@ -30,10 +30,34 @@ Inside the L293D, an H-bridge of switches routes supply current through the moto
 - Uno + breadboard + L293D + DC motor
 - D6/D7 → driver inputs; 5 V/GND rails; motor → driver outputs
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Blocks (verified), repeating: D7 LOW + D6 HIGH, wait 2 s; D7 HIGH + D6 LOW, wait 2 s. Direction reverses every two seconds.
+Blocks project. The clean blocks view:
+
+<a href="blocks.png"><img src="blocks.png" width="520" alt="Clean Tinkercad code blocks: motor driver pins 6 and 7 alternate every two seconds"></a>
+
+*Clean blocks-only view — click to zoom.*
+
+**Equivalent Arduino C++** (faithful to the blocks):
+
+```cpp
+void setup() {
+  pinMode(6, OUTPUT);
+  pinMode(7, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(7, LOW);
+  digitalWrite(6, HIGH);
+  delay(2000);          // spin one way for 2 seconds
+
+  digitalWrite(7, HIGH);
+  digitalWrite(6, LOW);
+  delay(2000);          // reverse for 2 seconds
+}
+```
+
+**The idea:** the L293D driver takes two logic inputs; swapping which one is HIGH reverses the motor. Compare Module 02 — same idea, but here the driver chip handles the motor current safely.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/9Fk9RTF3Q6W-dc-motor-with-driver?sharecode=_yC8glXyuCV6Zn2tUB0BuiD0u3QUlbwtyVOKKrVEC14) and press **Start Simulation**. Watch the motor reverse every 2 s. Compare with Module 02: same idea, safe hardware.

@@ -30,10 +30,59 @@ Trig fires a 40 kHz burst; Echo stays HIGH for the round-trip time. Distance = t
 - HC-SR04 VCC 5 V, Trig D9, Echo D8, GND
 - Red LED → pin 11 via resistor to GND
 
-## E · Programming logic (verified)
-<a href="code.png"><img src="code.png" width="100%" alt="Genuine Tinkercad capture of the code/blocks"></a>
+## E · Code — copy it, run it, change it
 
-Text C++ (verified): trig pulse 2 µs LOW / 10 µs HIGH, `duration = pulseIn(echo)`, `distance = duration/58.0`, print. Distance < 15 cm: LED on. 15–30 cm: blink 50×500 ms. Else off. `delay(100)`.
+Text-mode Arduino C++, transcribed exactly from Aayushi's copied project — including her commented-out proximity messages.
+
+```cpp
+const int trigPin = 9;
+const int echoPin = 8;
+
+long duration;
+float distance;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(11,OUTPUT);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+void loop() {
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+
+  distance = duration / 58.0;
+
+  Serial.println(distance);
+  if (distance<15){
+    digitalWrite(11,HIGH);
+    //Serial.println("VERY CLOSE ");
+  }
+  else if ((distance>=15)&(distance<30)){
+    for (int i=0; i<50;i++){
+    digitalWrite(11,HIGH);
+      delay(500);
+    digitalWrite(11,LOW);
+      delay(500);
+    }
+    //Serial.println("NEARBY ");
+  }
+  else {//Serial.println("faraway");
+    digitalWrite(11,LOW);}
+  delay(100);
+}
+```
+
+**How to read it:** a 10 µs trigger pulse → `pulseIn()` times the echo → `distance = duration / 58.0` (cm). Under 15 cm the LED stays on; 15–30 cm it blinks; beyond that, off. Note the single `&` in the condition — it works here, but `&&` is the operator you normally want for logic.
 
 ## F · How to test
 Open the [Tinkercad simulation](https://www.tinkercad.com/things/82whhRoqQiM-ultrasonic-sensor-for-distance-measurement?sharecode=F7NSRG3mrbBu8qKsrM5OC2usXAXIdIgYpBBk6BW0lQc) and press **Start Simulation**. Move the simulated obstacle: far = LED off, mid = blinking, close = solid on. Serial prints distance.
